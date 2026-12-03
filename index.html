@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Довідкова система організації технічного обслуговування автопарку">
+  <title>Автопарк · Довідник ТО</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview"><span class="brand-mark">АТ</span><span>Автопарк<span class="brand-sub">ДОВІДНИК ТО</span></span></a>
+    <nav aria-label="Основна навігація"><a href="#overview">Огляд</a><a href="#fleet">Автомобілі</a><a href="#rules">Регламенти</a><a href="#schedule">План ТО</a></nav>
+    <span class="status"><i></i>Система активна</span>
+  </header>
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-copy"><p class="eyebrow">ДОВІДКОВА СИСТЕМА · ВЕРСІЯ 1.0</p><h1>Технічне<br>обслуговування<br><em>під контролем.</em></h1><p class="lede">Регламенти, пробіг і планові роботи автопарку зібрані в одному робочому просторі.</p><a class="button" href="#schedule">Переглянути план <span>↘</span></a></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="car-icon">▰</div><div class="hero-index">01 <span>/ 04</span></div><div class="hero-note">ПРОФІЛАКТИКА<br>ЗАМІСТЬ ПРОСТОЮ</div></div>
+    </section>
+    <section class="metrics" aria-label="Стан автопарку"><article><span>АВТОМОБІЛІВ</span><strong id="vehicle-count">04</strong><small>у системі</small></article><article><span>НАСТУПНЕ ТО</span><strong>12 <small>днів</small></strong><small>найближчий термін</small></article><article><span>ВІДКРИТІ РОБОТИ</span><strong>03</strong><small>потрібне планування</small></article><article class="metric-highlight"><span>ЦИКЛ ПРОЄКТУ</span><strong>20.10 — 14.11</strong><small>2026 · навчальний приклад</small></article></section>
+    <section class="content-grid" id="fleet">
+      <div class="section-heading"><div><p class="eyebrow">01 / РЕЄСТР</p><h2>Автомобілі автопарку</h2></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Пошук за маркою або номером" aria-label="Пошук автомобілів"></label></div>
+      <div class="table-wrap"><table><thead><tr><th>ТРАНСПОРТНИЙ ЗАСІБ</th><th>ДЕРЖ. НОМЕР</th><th>ПРОБІГ</th><th>НАСТУПНЕ ТО</th><th>СТАН</th></tr></thead><tbody id="vehicle-rows"></tbody></table></div>
+    </section>
+    <section class="content-grid rules-section" id="rules">
+      <div class="section-heading"><div><p class="eyebrow">02 / РЕГЛАМЕНТИ</p><h2>Базові інтервали обслуговування</h2></div><span class="muted">Орієнтир: пробіг або календарний строк</span></div>
+      <div class="rule-grid"><article class="rule-card"><span class="rule-no">01</span><div><h3>Заміна моторної оливи</h3><p>Кожні 10 000 км або 12 місяців</p></div><span class="rule-tag">ПЛАНОВЕ</span></article><article class="rule-card"><span class="rule-no">02</span><div><h3>Гальмівна система</h3><p>Огляд кожні 10 000 км; рідина — кожні 2 роки</p></div><span class="rule-tag">БЕЗПЕКА</span></article><article class="rule-card"><span class="rule-no">03</span><div><h3>Фільтри та ремені</h3><p>Контроль на кожному ТО, заміна за станом</p></div><span class="rule-tag">КОНТРОЛЬ</span></article></div>
+      <p class="disclaimer">Інтервали наведені як навчальний приклад. Для реального обслуговування звіряйтеся з документацією виробника конкретного автомобіля.</p>
+    </section>
+    <section class="content-grid schedule-section" id="schedule">
+      <div class="section-heading"><div><p class="eyebrow">03 / ПЛАНУВАННЯ</p><h2>Черга технічних робіт</h2></div><button class="filter-button" id="show-all">Усі роботи <span>↓</span></button></div>
+      <div id="service-list" class="service-list"></div>
+    </section>
+    <footer><span>ДОВІДКОВА СИСТЕМА АВТОПАРКУ</span><span>Навчальний проєкт · Максимюк Софія Василівна</span><a href="#overview">НАГОРУ ↑</a></footer>
+  </main>
+</body>
+</html>
